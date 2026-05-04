@@ -1,0 +1,9 @@
+rag:
+  chunking:
+    strategy: markdown-section
+    max_words: 180
+    overlap_words: 20
+  retrieval:
+    strategy: lexical-with-error-code-boost
+    top_k: 4
+    min_relevance: 0.08

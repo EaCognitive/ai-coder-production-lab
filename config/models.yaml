@@ -1,0 +1,11 @@
+models:
+  default:
+    provider: none
+    deployment: deterministic-local
+    temperature: 0.0
+    max_output_tokens: 1200
+    timeout_seconds: 20
+
+notes:
+  - This lab intentionally runs without live model calls.
+  - Production deployments should map deployment names through environment-specific config.

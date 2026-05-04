@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EaCognitive/ai-coder-production-lab/schemas/v1/ticket_resolution.schema.json",
+  "title": "TicketResolution",
+  "type": "object",
+  "required": [
+    "ticket_id",
+    "category",
+    "priority",
+    "status",
+    "confidence",
+    "reasoning_trace",
+    "retrieved_sources",
+    "follow_up_questions",
+    "requires_human",
+    "safety_flags"
+  ],
+  "properties": {
+    "ticket_id": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": [
+        "licensing",
+        "activation",
+        "installation",
+        "runtime_error",
+        "configuration",
+        "update_migration",
+        "security_or_policy",
+        "unknown"
+      ]
+    },
+    "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+    "status": {
+      "type": "string",
+      "enum": ["resolved", "needs_clarification", "escalated", "refused"]
+    },
+    "proposed_solution": { "type": ["string", "null"] },
+    "preliminary_assessment": { "type": ["string", "null"] },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "reasoning_trace": { "type": "array", "items": { "type": "string" } },
+    "retrieved_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["document", "chunk_id", "heading", "source_path", "relevance_score", "snippet"],
+        "properties": {
+          "document": { "type": "string" },
+          "chunk_id": { "type": "string" },
+          "heading": { "type": "string" },
+          "source_path": { "type": "string" },
+          "relevance_score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "snippet": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "follow_up_questions": { "type": "array", "items": { "type": "string" } },
+    "requires_human": { "type": "boolean" },
+    "safety_flags": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

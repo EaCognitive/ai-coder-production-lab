@@ -1,0 +1,24 @@
+application:
+  name: ai-coder-production-lab
+  environment: development
+
+workflow:
+  resolution_threshold: 0.75
+  clarification_threshold: 0.45
+  max_retrieved_chunks: 4
+
+retrieval:
+  knowledge_base_path: knowledge_base
+  min_relevance: 0.08
+  exact_error_code_boost: 0.35
+
+tracing:
+  enabled: true
+  output_path: trace-output.jsonl
+  redact_patterns:
+    - "(?i)api[_-]?key\\s*[:=]\\s*\\S+"
+    - "(?i)license[_-]?key\\s*[:=]\\s*\\S+"
+
+policy:
+  destructive_actions_require_human: true
+  unsupported_external_sources_require_clarification: true

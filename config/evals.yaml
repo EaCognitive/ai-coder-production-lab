@@ -1,0 +1,5 @@
+evaluation:
+  dataset: tests/fixtures/eval_cases.jsonl
+  required_schema_validity: 1.0
+  minimum_classification_accuracy: 0.8
+  maximum_hallucination_rate: 0.0

@@ -1,0 +1,87 @@
+[project]
+name = "ai-coder-production-lab"
+version = "0.1.0"
+description = "Production-minded AI coding workflow lab with local RAG, safety gates, structured outputs, and evaluation."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Erick Aleman" }]
+dependencies = [
+    "pydantic>=2.11,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "coverage[toml]>=7.8,<8",
+    "mypy>=1.15,<2",
+    "pytest>=8.3,<9",
+    "ruff>=0.11,<1",
+]
+
+[project.scripts]
+ai-coder-lab = "ai_coder_production_lab.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "B",
+    "UP",
+    "SIM",
+    "C4",
+    "PL",
+    "RUF",
+    "TID",
+    "ARG",
+    "PTH",
+    "TRY",
+    "N",
+    "ANN",
+    "ASYNC",
+    "S",
+]
+ignore = [
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/ai_coder_production_lab/domain.py" = ["S105"]
+"tests/**/*.py" = ["S101"]
+"scripts/**/*.py" = ["T201"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+disallow_any_generics = true
+no_implicit_optional = true
+check_untyped_defs = true
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["src/ai_coder_production_lab"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
